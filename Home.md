@@ -4,6 +4,10 @@ Welcome to the bugsplat-unreal wiki!
 
 Random development notes copied from Notion
 
+### Windows
+
+If you can't build the MyUnrealCrasher, ensure there are no errors running the script located in `Plugins\BugSplat\Source\Scripts\BugSplat.bat`.
+
 ### macOS
 
 If you can't load the plugin, try re-generating project assets
