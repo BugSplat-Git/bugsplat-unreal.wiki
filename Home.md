@@ -6,7 +6,7 @@ Random development notes copied from Notion
 
 ### Windows
 
-If you can't build the MyUnrealCrasher, ensure there are no errors running the script located in `Plugins\BugSplat\Source\Scripts\BugSplat.bat`.
+If you can't build the MyUnrealCrasher project, ensure there are no errors running the script located in `Plugins\BugSplat\Source\Scripts\BugSplat.bat`.
 
 ### macOS
 
