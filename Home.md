@@ -1,6 +1,6 @@
 Welcome to the bugsplat-unreal wiki!
 
-## Notes
+## 📝 Notes
 
 Random development notes copied from Notion
 
