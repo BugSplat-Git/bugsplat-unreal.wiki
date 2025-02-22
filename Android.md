@@ -21,3 +21,8 @@ This guide will help you attach the debugger in Android studio to the C++ code i
 9. Open the file `crashpad-wrapper-lib-android/bugsplatunitylib/src/main/cpp/native-lib.cpp` in Android Studio and set a breakpoint in `Java_com_ninevastudios_bugsplatunitylib_BugSplatBridge_jniInitBugSplat`
 ​
 10. Run the app connected to the debugger, step through the entire function, and let me know what it returns.
+
+
+### Attaching to process
+
+You can't step into the crashpad_handler process if the app is launched by the debugger. This used to work as the debugger could jump across forked processes, but that doesn't seem to be the case anymore. To debug a forked process the Android [docs](https://developer.android.com/studio/debug#attach-debugger) mention you need to either use an emulator or a rooted device.
