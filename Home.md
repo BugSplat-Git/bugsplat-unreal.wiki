@@ -44,4 +44,22 @@ If you can't load the plugin, try re-generating project assets
 sh "/Users/Shared/Epic Games/UE_5.0/Engine/Build/BatchFiles/Mac/GenerateProjectFiles.sh" -project="/path/to/my-unreal-crasher/MyUnrealCrasher.uproject" -game
 ```
 
-Newer versions of Unreal Engine (5.3+) might have issues packaging CrashReportClient and also third-party frameworks. See here for a nice write up of [several common issues](https://pgaleone.eu/unrealengine/macos/2024/07/06/codesigning-notarization-issues/) packaging for Apple devices.
+Newer versions of Unreal Engine (5.3 and above) may encounter issues packaging CrashReportClient and third-party frameworks. See here for a nice write-up of [several common issues](https://pgaleone.eu/unrealengine/macos/2024/07/06/codesigning-notarization-issues/) packaging for Apple devices.
+
+### iOS
+
+XCode likes to complain if frameworks aren't signed. To update the frameworks, build BugSplat.xcframework from the bugsplat-apple repo. Copy the iOS-arm64 BugSplat.framework variant to `Source/ThirdParty/IOS`. Sign this framework by running the following command:
+
+```sh
+codesign -f -s "Apple Distribution: BugSplat, LLC (TN6R4Q475K)" ./BugSplat.framework
+```
+
+Next, verify the signature.
+
+```sh
+codesign -dv --verbose ./BugSplat.framework
+```
+
+Repeat the process with `HockeySDK.framework`, ensuring you use a version of `HockeySDK.framework` that statically links libCrashReporter.a (PlCrashReporter), otherwise the build will fail with a duplicate symbols issue because Unreal statically links a copy of libCrashReporter.a.
+
+To create the embeddedframework.zip files, create a new folder `BugSplat.embeddedframework` and copy `BugSplat.framework` into it. Zip `BugSplat.embeddedframework` and repeat the process for `HockeySDK.embeddedframework`.
