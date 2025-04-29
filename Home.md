@@ -43,3 +43,5 @@ If you can't load the plugin, try re-generating project assets
 ```sh
 sh "/Users/Shared/Epic Games/UE_5.0/Engine/Build/BatchFiles/Mac/GenerateProjectFiles.sh" -project="/path/to/my-unreal-crasher/MyUnrealCrasher.uproject" -game
 ```
+
+Newer versions of Unreal Engine (5.3+) might have issues packaging CrashReportClient and also third-party frameworks. See here for a nice write up of [several common issues](https://pgaleone.eu/unrealengine/macos/2024/07/06/codesigning-notarization-issues/) packaging for Apple devices.
